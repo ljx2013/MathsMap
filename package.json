@@ -1,0 +1,23 @@
+{
+  "name": "mathsmap",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "validate": "node scripts/validate.js",
+    "build": "node scripts/build.js",
+    "export": "node scripts/export-json.js",
+    "import": "node scripts/import-json.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "fs-extra": "^11.4.1",
+    "glob": "^15.0.9",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.4"
+  }
+}

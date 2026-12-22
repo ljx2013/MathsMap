@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MathsMap 题目详情：{{TITLE}}">
+  <title>{{TITLE}} · MathsMap</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/styles/main.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mathsmap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#problem-detail">跳到题面</a>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="返回 MathsMap 题库首页">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>MathsMap</strong>
+          <small>数学题库 · 知识点地图</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="print-button" class="btn btn-primary" title="打印或另存为 PDF">
+          <span aria-hidden="true">⎙</span> 打印 / 导出 PDF
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle" aria-label="切换深色模式" title="切换深色 / 浅色模式">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle-label">深色模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <nav class="breadcrumb no-print" aria-label="面包屑导航">
+      <a href="/" class="back-link">← 返回题库列表</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-id">题号 {{ID}}</span>
+    </nav>
+
+    <article class="problem-detail" id="problem-detail">
+      <header class="detail-header">
+        <p class="detail-eyebrow">题目 {{ID}}</p>
+        <h1 class="detail-title">{{TITLE}}</h1>
+
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>题型</dt>
+            <dd>{{TYPE}}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>难度</dt>
+            <dd>{{DIFFICULTY}}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>来源</dt>
+            <dd>{{SOURCE}}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>年份</dt>
+            <dd>{{YEAR}}</dd>
+          </div>
+        </dl>
+
+        <div class="detail-tags-row">
+          <div class="tag-group">
+            <span class="tag-group-label">知识点</span>
+            <div class="tag-list knowledge-tags">{{KNOWLEDGE}}</div>
+          </div>
+          <div class="tag-group">
+            <span class="tag-group-label">标签</span>
+            <div class="tag-list">{{TAGS}}</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-section" aria-labelledby="prompt-heading">
+        <h2 id="prompt-heading" class="section-heading">题面</h2>
+        <div class="prose math-content" id="prompt">{{PROMPT}}</div>
+      </section>
+
+      <details class="detail-fold" id="answer-fold">
+        <summary class="fold-summary">查看答案</summary>
+        <div class="prose math-content fold-body">
+          <h2 class="section-heading">答案</h2>
+          {{ANSWER}}
+        </div>
+      </details>
+
+      <details class="detail-fold" id="solution-fold">
+        <summary class="fold-summary">查看题解</summary>
+        <div class="prose math-content fold-body">
+          <h2 class="section-heading">题解</h2>
+          {{SOLUTION}}
+        </div>
+      </details>
+    </article>
+
+    <div class="detail-footer-nav no-print">
+      <a href="/" class="back-link">← 返回题库列表</a>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>MathsMap · 纯静态数学题库</span>
+      <span>由 Markdown 构建 · 公式由 KaTeX 渲染</span>
+    </div>
+  </footer>
+</body>
+</html>

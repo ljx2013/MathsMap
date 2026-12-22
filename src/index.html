@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MathsMap 数学题库：按题型、知识点、难度、来源与年份检索数学题目，查看题面、答案与题解。">
+  <title>MathsMap · 数学题库</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/styles/main.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mathsmap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#problem-list">跳到题目列表</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="MathsMap 首页">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>MathsMap</strong>
+          <small>数学题库 · 知识点地图</small>
+        </span>
+      </a>
+
+      <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle" aria-label="切换深色模式" title="切换深色 / 浅色模式">
+        <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+        <span class="theme-toggle-label">深色模式</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="hero" aria-labelledby="site-title">
+      <h1 id="site-title">数学题库</h1>
+      <p>按题型、知识点、难度与来源快速检索，构建清晰有序的数学知识地图。</p>
+    </section>
+
+    <section class="toolbar" aria-label="检索与筛选">
+      <div class="search-row">
+        <label class="search-field" for="search-input">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="搜索标题、摘要、知识点、标签、来源或题号…" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" id="reset-filters" class="btn btn-secondary">重置筛选</button>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="filter-item">
+          <label for="filter-type">题型</label>
+          <select id="filter-type" data-filter="type">
+            <option value="">全部题型</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-knowledge">知识点</label>
+          <select id="filter-knowledge" data-filter="knowledge">
+            <option value="">全部知识点</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-difficulty">难度</label>
+          <select id="filter-difficulty" data-filter="difficulty">
+            <option value="">全部难度</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-source">来源</label>
+          <select id="filter-source" data-filter="source">
+            <option value="">全部来源</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-year">年份</label>
+          <select id="filter-year" data-filter="year">
+            <option value="">全部年份</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <p id="result-count" class="result-count" role="status" aria-live="polite">正在加载题库…</p>
+    </div>
+
+    <section id="problem-list" class="problem-grid" aria-label="题目列表"></section>
+
+    <div id="empty-state" class="state-panel" hidden>
+      <p class="state-title">没有找到匹配的题目</p>
+      <p class="state-desc">试试调整关键词，或点击「重置筛选」查看全部题目。</p>
+    </div>
+
+    <div id="error-state" class="state-panel" hidden>
+      <p class="state-title">题库加载失败</p>
+      <p class="state-desc">未能读取 search-index.json，请确认已执行构建并重新加载页面。</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MathsMap · 纯静态数学题库</span>
+      <span>由 Markdown 构建 · 公式由 KaTeX 渲染</span>
+    </div>
+  </footer>
+</body>
+</html>
